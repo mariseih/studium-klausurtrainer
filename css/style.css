@@ -1,0 +1,431 @@
+/* Clean, neutral surfaces with a single deep burgundy as the brand color. */
+:root {
+  --page: #f7f4f5;
+  --surface: #ffffff;
+  --ink: #241a1d;
+  --muted: #6e5f64;
+  --border: #e2d8db;
+  --accent: #74182f;
+  --fill-from: #842039;
+  --fill-to: #541023;
+  --on-fill: #ffffff;
+  --on-fill-muted: #f0d3da;
+  --track: #e8dce0;
+  --bar: #842039;
+  --correct: #17693a;
+  --correct-bg: #dcf3e4;
+  --correct-glow: #3fbf72;
+  /* A bright, warm red, so "wrong" is not mistaken for the brand color. */
+  --wrong: #bd2a10;
+  --wrong-bg: #ffe6df;
+  --wrong-glow: #ff6a4d;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #140e10;
+    --surface: #211719;
+    --ink: #f6eef0;
+    --muted: #b9a5ab;
+    --border: #44343a;
+    --accent: #eda6b6;
+    --track: #3a2a2f;
+    --bar: #c8506c;
+    --correct: #86e0a6;
+    --correct-bg: #173a26;
+    --wrong: #ffab98;
+    --wrong-bg: #4d2015;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.4;
+  -webkit-text-size-adjust: 100%;
+}
+
+.quiz {
+  flex: 1;
+  width: 100%;
+  max-width: 46rem;
+  margin: 0 auto;
+  /* Keep content clear of the iPhone notch and home indicator. */
+  padding:
+    max(1rem, env(safe-area-inset-top))
+    max(1rem, env(safe-area-inset-right))
+    1rem
+    max(1rem, env(safe-area-inset-left));
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* Question card */
+.card {
+  min-height: 8.5rem;
+  padding: 1.25rem 1.5rem 1.75rem;
+  border-radius: 1.5rem;
+  background: linear-gradient(160deg, var(--fill-from), var(--fill-to));
+  color: var(--on-fill);
+}
+
+.card__header {
+  margin: 0 0 0.75rem;
+  color: var(--on-fill-muted);
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+div.card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.card__counter {
+  margin: 0;
+}
+
+.card__back {
+  flex: none;
+  /* Large touch target without making the header taller. */
+  margin: -0.75rem;
+  padding: 0.75rem;
+  border: 0;
+  border-radius: 0.75rem;
+  background: none;
+  color: var(--on-fill);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.card__back:focus-visible {
+  outline: 3px solid var(--on-fill);
+  outline-offset: -4px;
+}
+
+.card__question {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+.card__question:focus {
+  outline: none;
+}
+
+/* Answers */
+.answers {
+  display: grid;
+  gap: 0.625rem;
+}
+
+.answer {
+  display: grid;
+  grid-template-columns: 1.5rem 1fr 1.5rem;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 3.5rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.answer__letter {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.answer__text {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.answer__mark {
+  font-weight: 700;
+  text-align: center;
+}
+
+@media (hover: hover) {
+  .answer:enabled:hover,
+  .lesson:hover {
+    border-color: var(--accent);
+  }
+}
+
+.answer:focus-visible,
+.lesson:focus-visible,
+.next:focus-visible,
+.upload__remove:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.answer:disabled {
+  opacity: 1; /* iOS fades disabled buttons */
+  color: var(--muted);
+  -webkit-text-fill-color: currentcolor;
+  cursor: default;
+}
+
+.answer.is-correct {
+  border-color: var(--correct);
+  background: var(--correct-bg);
+  color: var(--correct);
+}
+
+.answer.is-wrong {
+  border-color: var(--wrong);
+  background: var(--wrong-bg);
+  color: var(--wrong);
+}
+
+.is-correct .answer__letter,
+.is-wrong .answer__letter {
+  color: inherit;
+}
+
+/* Only the chosen answer lights up briefly. */
+.answer.is-chosen {
+  animation: glow 0.9s ease-out;
+}
+
+.is-correct { --glow: var(--correct-glow); }
+.is-wrong { --glow: var(--wrong-glow); }
+
+@keyframes glow {
+  0% { box-shadow: 0 0 0 0 var(--glow); }
+  30% {
+    background: var(--glow);
+    box-shadow: 0 0 1.5rem 0.25rem var(--glow);
+  }
+  100% { box-shadow: 0 0 1.5rem 0.5rem transparent; }
+}
+
+/* Lesson choice on the start screen */
+.lesson {
+  display: grid;
+  gap: 0.125rem;
+  padding: 1.125rem 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.lesson__title {
+  color: var(--accent);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.lesson__count {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+/* Loading own questions on the start screen */
+.upload {
+  padding: 0.5rem 0.25rem;
+}
+
+.upload__title {
+  margin: 0 0 0.25rem;
+  font-size: 1.125rem;
+}
+
+.upload__text {
+  margin: 0 0 1rem;
+  color: var(--muted);
+}
+
+.upload__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+}
+
+.upload__remove {
+  min-height: 3.25rem;
+  padding: 0 0.5rem;
+  border: 0;
+  border-radius: 1rem;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+/* Only used for problems; takes no space otherwise. */
+.upload__status:empty {
+  display: none;
+}
+
+.upload__status {
+  margin: 0.75rem 0 0;
+  overflow-wrap: anywhere;
+}
+
+/* Feedback and next button; the height is reserved to avoid layout jumps. */
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 3.25rem;
+}
+
+/* Keep the result clear of the sticky score bar when scrolled into view. */
+.footer {
+  scroll-margin-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+}
+
+.feedback {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.next {
+  flex: none;
+  min-height: 3.25rem;
+  padding: 0 1.5rem;
+  border: 0;
+  border-radius: 1rem;
+  background: var(--fill-from);
+  color: var(--on-fill);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+/* Score bar, always visible at the bottom of the screen */
+.score {
+  position: sticky;
+  bottom: 0;
+  padding:
+    0.75rem
+    max(1rem, env(safe-area-inset-right))
+    max(1rem, env(safe-area-inset-bottom))
+    max(1rem, env(safe-area-inset-left));
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.score__inner {
+  max-width: 44rem;
+  margin: 0 auto;
+}
+
+.score__labels {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0 0 0.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.score__percent {
+  font-weight: 600;
+}
+
+.score__count {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.score__track {
+  height: 0.625rem;
+  border-radius: 1rem;
+  background: var(--track);
+  overflow: hidden;
+}
+
+.score__bar {
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--bar);
+  transition: width 0.4s ease-out;
+}
+
+/* iPad and larger: more air, answers in two columns */
+@media (min-width: 44rem) {
+  .quiz {
+    justify-content: center;
+    gap: 1.25rem;
+  }
+
+  .card {
+    min-height: 14rem;
+    padding: 1.75rem 2.25rem 2.25rem;
+  }
+
+  .card__question {
+    font-size: 2rem;
+  }
+
+  .answers {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+
+  .answer {
+    min-height: 4.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .answer.is-chosen {
+    animation: none;
+  }
+
+  .score__bar {
+    transition: none;
+  }
+}

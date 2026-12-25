@@ -1,2 +1,7 @@
 # macOS
 .DS_Store
+
+# Own questions based on course material must never be published: ignore
+# everything in this folder except the public example lessons.
+questions/*
+!questions/*.example.js

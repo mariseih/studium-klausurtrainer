@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>Klausurenquiz fürs Studium</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="quiz" id="start">
+    <section class="card">
+      <p class="card__header">Klausurenquiz fürs Studium</p>
+      <h1 class="card__question" id="start-title" tabindex="-1">Mit welcher Lektion möchtest du starten?</h1>
+    </section>
+
+    <div class="answers" id="lessons"></div>
+
+    <section class="upload" aria-labelledby="upload-title">
+      <h2 class="upload__title" id="upload-title">Eigene Fragen</h2>
+      <p class="upload__text" id="upload-info" role="status"></p>
+      <div class="upload__actions">
+        <button class="next" id="upload-button" type="button">Fragen laden (.js)</button>
+        <button class="upload__remove" id="upload-remove" type="button" hidden>Eigene Fragen entfernen</button>
+      </div>
+      <input id="upload-input" type="file" accept=".js,text/javascript,application/javascript" multiple hidden>
+      <p class="upload__status" id="upload-status" role="status"></p>
+    </section>
+  </main>
+
+  <main class="quiz" id="quiz" hidden>
+    <section class="card">
+      <div class="card__header">
+        <p class="card__counter" id="counter"></p>
+        <button class="card__back" id="back" type="button" aria-label="Lektion wechseln">Wechseln</button>
+      </div>
+      <h1 class="card__question" id="question" tabindex="-1"></h1>
+    </section>
+
+    <div class="answers" id="answers"></div>
+
+    <footer class="footer">
+      <p class="feedback" id="feedback" role="status"></p>
+      <button class="next" id="next" type="button" hidden>Nächste Frage</button>
+    </footer>
+  </main>
+
+  <aside class="score" id="score" hidden aria-label="Aktueller Stand">
+    <div class="score__inner">
+      <p class="score__labels">
+        <span class="score__percent" id="score-percent"></span>
+        <span class="score__count" id="score-count"></span>
+      </p>
+      <div class="score__track" aria-hidden="true">
+        <div class="score__bar" id="score-bar"></div>
+      </div>
+    </div>
+  </aside>
+
+  <script src="questions/lesson-1.example.js"></script>
+  <script src="questions/lesson-2.example.js"></script>
+  <script src="js/upload.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
