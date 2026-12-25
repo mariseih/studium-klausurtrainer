@@ -1,4 +1,4 @@
-# Klausurenquiz fürs Studium
+# Klausurtrainer fürs Studium
 
 Eine kleine Quiz-Webseite zur Klausurvorbereitung, auch für iPhone und iPad.
 
@@ -42,7 +42,7 @@ Mit **Eigene Fragen entfernen** kommst du zu den Beispielfragen zurück.
 Du musst das Format nicht selbst schreiben. Gib einer KI, zum Beispiel Claude oder ChatGPT, den Link zu diesem Repository oder die Vorlage [lesson-1.example.js](questions/lesson-1.example.js), dazu deine Fragen oder Notizen. Dafür kannst du diese Anweisung verwenden.
 
 ```text
-Bring meine Fragen in das Format des Klausurenquiz. Halte dich genau an
+Bring meine Fragen in das Format des Klausurtrainers. Halte dich genau an
 die Vorlage questions/lesson-1.example.js. Pro Lektion ein Aufruf von
 window.LESSONS.push, pro Frage genau vier Antworten, und "correct" ist die
 Position der richtigen Antwort von 0 bis 3. Fehlen falsche Antworten, ergänze
