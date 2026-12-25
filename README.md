@@ -102,7 +102,7 @@ Um eine eigene Kopie zu hosten, reicht GitHub Pages. Wähle dafür in deinem Rep
 
 ## Gut zu wissen
 
-**Datenschutz.** Das Quiz liest deine Datei direkt im Browser und speichert die Fragen nur dort. Sie werden nicht auf einen Server hochgeladen, andere Besucher der Seite sehen sie also nicht.
+**Datenschutz.** Das Quiz liest deine Datei direkt im Browser und speichert die Fragen nur dort. Sie werden nicht auf einen Server hochgeladen, andere Personen sehen sie also nicht.
 
 **Speicher.** Jedes Gerät und jeder Browser hat einen eigenen Speicher. Lade die Datei deshalb auf jedem Gerät einmal. Bewahre sie außerdem auf, denn der Browser kann gespeicherte Daten löschen, zum Beispiel nach längerer Pause oder beim Leeren des Verlaufs.
 
