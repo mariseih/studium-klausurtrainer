@@ -4,7 +4,7 @@ Eine kleine Quiz-Webseite zur Klausurvorbereitung, auch für iPhone und iPad.
 
 Lektion wählen, Frage beantworten, sofort die Lösung sehen. Deine eigenen Fragen lädst du als Datei, und sie bleiben in deinem Browser. Entstanden ist das Quiz für Klausuren an der IU, es funktioniert aber mit Fragen aus jedem Studium.
 
-Passend dazu gibt es die **[Lernzettel fürs Studium](https://github.com/mariseih/studium-lernzettel)**, druckfertige PDFs aus dem eigenen Skript. Mehr dazu unter [Meine Lernmethode](#meine-lernmethode).
+Passend dazu gibt es die **[Lernzettel fürs Studium](https://github.com/mariseih/studium-lernzettel)**, druckfertige PDFs aus dem eigenen Skript. Beides ist auf meine eigene Lernmethode abgestimmt, aber jeder Mensch lernt anders, also nimm dir einfach, was für dich passt.
 
 Dieses Repository ist unter **[mariseih.github.io/studium-klausurtrainer](https://mariseih.github.io/studium-klausurtrainer/)** gehostet.
 
@@ -86,12 +86,6 @@ window.LESSONS.push({
 | `correct` | Richtige Antwort, 0 = A, 1 = B, 2 = C, 3 = D |
 
 Für weitere Lektionen wiederholst du den Block ab `window.LESSONS.push`, in derselben oder in einer eigenen Datei. Passt etwas nicht, zeigt das Quiz an, was fehlt.
-
-## Meine Lernmethode
-
-Der Klausurtrainer und die [Lernzettel](https://github.com/mariseih/studium-lernzettel) sind passend zueinander gebaut, auf Basis meiner eigenen Lernmethode. Mit dem Lernzettel lerne ich den Stoff, mit dem Quiz frage ich ihn ab. Beide funktionieren auch einzeln.
-
-Jede Person lernt anders und kann ihre eigene Lernmethode haben. Nimm dir, was für dich passt, und ändere den Rest.
 
 ## Installation
 
