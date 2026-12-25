@@ -5,7 +5,7 @@
 // Lesson fields:
 //   title     short name, shown on the start screen and above each question
 //             ("Bsp." marks the examples; leave it out in your own file)
-//   topic     what the lesson is about
+//   topic     what the lesson is about (optional)
 //   questions list of questions
 //
 // Question fields:

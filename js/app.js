@@ -1,5 +1,8 @@
 "use strict";
 
+// Quiz flow: choose a lesson, answer its questions, start a new round.
+// Loading and storing own questions is in upload.js.
+
 const startEl = document.getElementById("start");
 const startTitleEl = document.getElementById("start-title");
 const lessonsEl = document.getElementById("lessons");
@@ -20,8 +23,9 @@ const uploadRemoveButton = document.getElementById("upload-remove");
 const uploadInput = document.getElementById("upload-input");
 const uploadStatusEl = document.getElementById("upload-status");
 
+// State of the current round
 let currentLesson = null;
-let round = [];
+let round = []; // shuffled questions
 let currentIndex = 0;
 let answeredCount = 0;
 let correctCount = 0;
@@ -76,17 +80,22 @@ function createSpan(className, text) {
   return span;
 }
 
-function createAnswerButton(text, index) {
+function createButton(className, spans, onClick) {
   const button = document.createElement("button");
   button.type = "button";
-  button.className = "answer";
-  button.append(
+  button.className = className;
+  button.append(...spans);
+  button.addEventListener("click", onClick);
+  return button;
+}
+
+function createAnswerButton(text, index) {
+  const spans = [
     createSpan("answer__letter", "ABCD"[index]),
     createSpan("answer__text", text),
-    createSpan("answer__mark", "")
-  );
-  button.addEventListener("click", () => showResult(index));
-  return button;
+    createSpan("answer__mark", ""),
+  ];
+  return createButton("answer", spans, () => showResult(index));
 }
 
 function showQuestion() {
@@ -107,6 +116,7 @@ function markAnswer(button, className, mark) {
   button.querySelector(".answer__mark").textContent = mark;
 }
 
+// Marks the chosen and the correct answer and updates the score.
 function showResult(chosenIndex) {
   const { answers, correct } = round[currentIndex];
   const buttons = [...answersEl.children];
@@ -135,15 +145,6 @@ function showResult(chosenIndex) {
   nextButton.parentElement.scrollIntoView({ block: "nearest" });
 }
 
-nextButton.addEventListener("click", () => {
-  currentIndex += 1;
-  if (currentIndex === round.length) {
-    startRound();
-  }
-  showQuestion();
-  focusAtTop(questionEl);
-});
-
 function focusAtTop(element) {
   element.focus({ preventScroll: true });
   window.scrollTo(0, 0);
@@ -157,7 +158,7 @@ function setQuizVisible(isVisible) {
 
 function startLesson(lesson) {
   currentLesson = lesson;
-  round = [];
+  round = []; // a new lesson has no previous question to avoid
   startRound();
   showQuestion();
   setQuizVisible(true);
@@ -166,22 +167,13 @@ function startLesson(lesson) {
 
 function createLessonButton(lesson) {
   const count = lesson.questions.length;
-  const button = document.createElement("button");
-  button.type = "button";
-  button.className = "lesson";
-  button.append(createSpan("lesson__title", lesson.title));
+  const spans = [createSpan("lesson__title", lesson.title)];
   if (lesson.topic) {
-    button.append(createSpan("lesson__topic", lesson.topic));
+    spans.push(createSpan("lesson__topic", lesson.topic));
   }
-  button.append(createSpan("lesson__count", count === 1 ? "1 Frage" : `${count} Fragen`));
-  button.addEventListener("click", () => startLesson(lesson));
-  return button;
+  spans.push(createSpan("lesson__count", count === 1 ? "1 Frage" : `${count} Fragen`));
+  return createButton("lesson", spans, () => startLesson(lesson));
 }
-
-backButton.addEventListener("click", () => {
-  setQuizVisible(false);
-  focusAtTop(startTitleEl);
-});
 
 // Own lessons replace the examples. Lessons without questions are hidden.
 function showLessons(ownLessons) {
@@ -192,6 +184,22 @@ function showLessons(ownLessons) {
     : "Gerade siehst du Beispielfragen. Du kannst deine eigene Fragendatei laden. Sie bleibt in diesem Browser und wird nirgendwohin hochgeladen.";
   uploadRemoveButton.hidden = !ownLessons;
 }
+
+// Events
+
+nextButton.addEventListener("click", () => {
+  currentIndex += 1;
+  if (currentIndex === round.length) {
+    startRound();
+  }
+  showQuestion();
+  focusAtTop(questionEl);
+});
+
+backButton.addEventListener("click", () => {
+  setQuizVisible(false);
+  focusAtTop(startTitleEl);
+});
 
 uploadButton.addEventListener("click", () => uploadInput.click());
 

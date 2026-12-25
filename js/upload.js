@@ -3,10 +3,11 @@
 // Loads the user's own question files. Nothing is sent to a server: the files
 // are read in the browser and the questions are kept in localStorage.
 
-const STORAGE_KEY = "studium-klausurenquiz.lessons";
+const STORAGE_KEY = "studium-klausurtrainer.lessons";
+const SANDBOX_TIMEOUT_MS = 5000;
 
-// Question files are JavaScript, so they run in a sandboxed frame without
-// access to this page, its storage or the network. Only plain data comes back.
+// Question files are JavaScript, so they run in a sandboxed frame that cannot
+// reach this page or its storage. Only plain data comes back.
 const SANDBOX_HTML = `<!DOCTYPE html>
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval'">
 <script>
@@ -23,6 +24,7 @@ const SANDBOX_HTML = `<!DOCTYPE html>
   }, { once: true });
 <\/script>`;
 
+// Runs the code of a question file and returns its lessons as JSON.
 function runInSandbox(code) {
   return new Promise((resolve, reject) => {
     const frame = document.createElement("iframe");
@@ -47,7 +49,7 @@ function runInSandbox(code) {
     };
     const timer = setTimeout(
       () => finish(reject, new Error("Die Datei konnte nicht gelesen werden.")),
-      5000
+      SANDBOX_TIMEOUT_MS
     );
 
     window.addEventListener("message", onMessage);
@@ -60,43 +62,51 @@ function isText(value) {
   return typeof value === "string" && value.trim() !== "";
 }
 
-// Returns clean lessons or throws an error that says what to fix.
+function isValidQuestion(item) {
+  return (
+    Boolean(item) &&
+    isText(item.question) &&
+    Array.isArray(item.answers) &&
+    item.answers.length === 4 &&
+    item.answers.every(isText) &&
+    [0, 1, 2, 3].includes(item.correct)
+  );
+}
+
+// Returns a lesson with only the known fields or throws an error that says
+// what to fix.
+function checkLesson(lesson, lessonIndex) {
+  if (!lesson || !isText(lesson.title) || !Array.isArray(lesson.questions)) {
+    throw new Error(`Bei Lektion ${lessonIndex + 1} fehlt der Titel oder die Fragenliste.`);
+  }
+  const questions = lesson.questions.map((item, index) => {
+    if (!isValidQuestion(item)) {
+      throw new Error(
+        `„${lesson.title}“, Frage ${index + 1} passt noch nicht. Nötig sind ein Fragetext, vier Antworten und bei „correct“ eine Zahl von 0 bis 3.`
+      );
+    }
+    return {
+      lang: item.lang === "en" ? "en" : "de",
+      question: item.question,
+      answers: item.answers,
+      correct: item.correct,
+    };
+  });
+  return { title: lesson.title, topic: isText(lesson.topic) ? lesson.topic : "", questions };
+}
+
 function checkLessons(data) {
   if (!Array.isArray(data) || data.length === 0) {
     throw new Error("Keine Lektionen gefunden. Das passende Format steht im README.");
   }
-  const lessons = data.map((lesson, lessonIndex) => {
-    if (!lesson || !isText(lesson.title) || !Array.isArray(lesson.questions)) {
-      throw new Error(`Bei Lektion ${lessonIndex + 1} fehlt der Titel oder die Fragenliste.`);
-    }
-    const questions = lesson.questions.map((item, index) => {
-      const isValid =
-        item &&
-        isText(item.question) &&
-        Array.isArray(item.answers) &&
-        item.answers.length === 4 &&
-        item.answers.every(isText) &&
-        [0, 1, 2, 3].includes(item.correct);
-      if (!isValid) {
-        throw new Error(
-          `„${lesson.title}“, Frage ${index + 1} ist unvollständig. Nötig sind ein Fragetext, vier Antworten und bei „correct“ eine Zahl von 0 bis 3.`
-        );
-      }
-      return {
-        lang: item.lang === "en" ? "en" : "de",
-        question: item.question,
-        answers: item.answers,
-        correct: item.correct,
-      };
-    });
-    return { title: lesson.title, topic: isText(lesson.topic) ? lesson.topic : "", questions };
-  });
+  const lessons = data.map(checkLesson);
   if (lessons.every((lesson) => lesson.questions.length === 0)) {
     throw new Error("Die Datei enthält noch keine Fragen.");
   }
   return lessons;
 }
 
+// Returns the lessons of all files or throws an error naming the broken file.
 async function readQuestionFiles(files) {
   const lessons = [];
   for (const file of files) {
@@ -110,11 +120,12 @@ async function readQuestionFiles(files) {
   return lessons;
 }
 
+// Returns null if there are no usable stored lessons.
 function loadStoredLessons() {
   try {
     return checkLessons(JSON.parse(localStorage.getItem(STORAGE_KEY)));
   } catch {
-    return null; // nothing stored, or storage unavailable
+    return null;
   }
 }
 

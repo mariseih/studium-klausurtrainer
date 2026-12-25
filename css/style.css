@@ -189,7 +189,7 @@ div.card__header {
 
 .answer:focus-visible,
 .lesson:focus-visible,
-.next:focus-visible,
+.button:focus-visible,
 .upload__remove:focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 2px;
@@ -299,27 +299,24 @@ div.card__header {
   touch-action: manipulation;
 }
 
-/* Only used for problems; takes no space otherwise. */
-.upload__status:empty {
-  display: none;
-}
-
+/* Only used for problems, so it takes no space while empty. */
 .upload__status {
-  margin: 0.75rem 0 0;
+  margin: 0;
   overflow-wrap: anywhere;
 }
 
-/* Feedback and next button; the height is reserved to avoid layout jumps. */
+.upload__status:not(:empty) {
+  margin-top: 0.75rem;
+}
+
+/* Feedback and next button. The height is reserved to avoid layout jumps. */
 .footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
   min-height: 3.25rem;
-}
-
-/* Keep the result clear of the sticky score bar when scrolled into view. */
-.footer {
+  /* Keep the result clear of the sticky score bar when scrolled into view. */
   scroll-margin-bottom: calc(5.5rem + env(safe-area-inset-bottom));
 }
 
@@ -329,7 +326,8 @@ div.card__header {
   overflow-wrap: break-word;
 }
 
-.next {
+/* Filled button for the main action */
+.button {
   flex: none;
   min-height: 3.25rem;
   padding: 0 1.5rem;
