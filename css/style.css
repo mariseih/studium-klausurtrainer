@@ -190,7 +190,9 @@ div.card__header {
 .answer:focus-visible,
 .lesson:focus-visible,
 .button:focus-visible,
-.upload__remove:focus-visible {
+.upload__remove:focus-visible,
+.privacy__title:focus-visible,
+.privacy a:focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 2px;
 }
@@ -307,6 +309,28 @@ div.card__header {
 
 .upload__status:not(:empty) {
   margin-top: 0.75rem;
+}
+
+/* Privacy notice, collapsed by default */
+.privacy {
+  padding: 0 0.25rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.privacy__title {
+  width: fit-content;
+  padding: 0.5rem 0;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.privacy p {
+  margin: 0.5rem 0;
+}
+
+.privacy a {
+  color: var(--accent);
 }
 
 /* Feedback and next button. The height is reserved to avoid layout jumps. */
