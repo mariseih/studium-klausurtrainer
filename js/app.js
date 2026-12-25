@@ -118,7 +118,7 @@ function markAnswer(button, className, mark) {
 
 // Marks the chosen and the correct answer and updates the score.
 function showResult(chosenIndex) {
-  const { answers, correct } = round[currentIndex];
+  const { correct } = round[currentIndex];
   const buttons = [...answersEl.children];
 
   buttons.forEach((button) => {
@@ -133,7 +133,7 @@ function showResult(chosenIndex) {
     feedbackEl.textContent = "Richtig!";
   } else {
     markAnswer(buttons[chosenIndex], "is-wrong", "✗");
-    feedbackEl.textContent = `Leider falsch. Richtig ist „${answers[correct]}“.`;
+    feedbackEl.textContent = "Leider falsch.";
   }
 
   updateScore();
