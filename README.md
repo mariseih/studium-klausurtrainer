@@ -4,7 +4,7 @@ Eine kleine Quiz-Webseite zur Klausurvorbereitung, auch für iPhone und iPad.
 
 Lektion wählen, Frage beantworten, sofort die Lösung sehen. Deine eigenen Fragen lädst du als Datei, und sie bleiben in deinem Browser. Entstanden ist das Quiz für Klausuren an der IU, es funktioniert aber mit Fragen aus jedem Studium.
 
-Dieses Repository ist unter **[mariseih.github.io/studium-klausurtrainer](https://mariseih.github.io/studium-klausurtrainer/)** gehostet. Du kannst das Quiz dort direkt im Browser nutzen.
+Dieses Repository ist unter **[mariseih.github.io/studium-klausurtrainer](https://mariseih.github.io/studium-klausurtrainer/)** gehostet.
 
 **iPad und Computer**
 
@@ -87,7 +87,7 @@ Für weitere Lektionen wiederholst du den Block ab `window.LESSONS.push`, in der
 
 ## Installation
 
-Eine Installation ist nicht nötig. Öffne einfach die [gehostete Seite](https://mariseih.github.io/studium-klausurtrainer/) oder nach dem Herunterladen die Datei `index.html` im Browser.
+Eine Installation ist nicht nötig. Es genügt, `index.html` im Browser zu öffnen.
 
 Um eine eigene Kopie zu hosten, reicht GitHub Pages. Wähle dafür in deinem Repository unter **Settings → Pages** den Branch `main` und den Ordner `/ (root)` aus. Die Seite ist dann öffentlich, enthält aber nur die Beispielfragen.
 
