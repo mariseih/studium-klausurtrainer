@@ -4,9 +4,17 @@ Eine kleine Quiz-Webseite zur Klausurvorbereitung, auch für iPhone und iPad.
 
 Lektion wählen, Frage beantworten, sofort die Lösung sehen. Deine eigenen Fragen lädst du als Datei, und sie bleiben in deinem Browser. Entstanden ist das Quiz für Klausuren an der IU, es funktioniert aber mit Fragen aus jedem Studium.
 
+**iPad und Computer**
+
 | Start | Richtige Antwort | Falsche Antwort |
 |---|---|---|
 | ![Startseite mit Lektionen](docs/quiz_start.png) | ![Richtige Antwort in Grün](docs/quiz_correct.png) | ![Falsche Antwort in Rot, richtige in Grün](docs/quiz_wrong.png) |
+
+**Handy**
+
+| Start | Richtige Antwort | Falsche Antwort |
+|---|---|---|
+| ![Startseite auf dem Handy](docs/quiz_start_mobile.png) | ![Richtige Antwort in Grün auf dem Handy](docs/quiz_correct_mobile.png) | ![Falsche Antwort in Rot, richtige in Grün auf dem Handy](docs/quiz_wrong_mobile.png) |
 
 *Screenshots mit den Beispielfragen, mit KI erstellt. Die tatsächliche Darstellung kann abweichen.*
 
