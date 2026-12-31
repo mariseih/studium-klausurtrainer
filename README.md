@@ -6,7 +6,7 @@ Lektion wählen, Frage beantworten, sofort die Lösung sehen. Deine eigenen Frag
 
 Passend dazu gibt es die **[Lernzettel fürs Studium](https://github.com/mariseih/studium-lernzettel)**, druckfertige PDFs aus dem eigenen Skript. Beides ist auf meine eigene Lernmethode abgestimmt, aber jeder Mensch lernt anders, also nimm dir einfach, was für dich passt.
 
-Dieses Repository ist unter **[mariseih.github.io/studium-klausurtrainer](https://mariseih.github.io/studium-klausurtrainer/)** gehostet.
+Den Klausurtrainer findest du unter **[mariseih.github.io/studium-klausurtrainer](https://mariseih.github.io/studium-klausurtrainer/)**.
 
 **iPad und Computer**
 
